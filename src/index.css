@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm coastal palette */
+    --background: 40 33% 98%;
+    --foreground: 220 20% 18%;
+
+    --card: 40 30% 97%;
+    --card-foreground: 220 20% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 18%;
+
+    /* Ocean blue - primary */
+    --primary: 205 55% 38%;
+    --primary-foreground: 40 33% 98%;
+
+    /* Sand */
+    --secondary: 35 30% 93%;
+    --secondary-foreground: 220 20% 18%;
+
+    /* Warm muted */
+    --muted: 35 20% 93%;
+    --muted-foreground: 220 10% 46%;
+
+    /* Sage green */
+    --accent: 150 20% 88%;
+    --accent-foreground: 150 30% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 205 55% 38%;
+
+    --radius: 0.625rem;
+
+    /* Custom tokens */
+    --ocean: 205 55% 38%;
+    --ocean-light: 205 45% 55%;
+    --ocean-dark: 205 60% 28%;
+    --sand: 35 40% 90%;
+    --sand-dark: 35 30% 75%;
+    --sage: 150 20% 75%;
+    --sage-light: 150 18% 92%;
+    --sage-dark: 150 25% 35%;
+    --driftwood: 30 25% 55%;
+    --warm-white: 40 33% 98%;
+    --cream: 38 45% 95%;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    --shadow-soft: 0 2px 20px -4px hsl(220 20% 18% / 0.06);
+    --shadow-medium: 0 8px 30px -8px hsl(220 20% 18% / 0.1);
+    --shadow-card: 0 4px 24px -6px hsl(220 20% 18% / 0.08);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-5 py-6 md:px-8 md:py-8 lg:px-12 lg:py-10;
+  }
+
+  .container-narrow {
+    @apply mx-auto max-w-6xl;
+  }
+
+  .container-wide {
+    @apply mx-auto max-w-7xl;
+  }
+
+  .text-gradient-ocean {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--ocean)), hsl(var(--ocean-light)));
+  }
+
+  .bg-sand-gradient {
+    background: linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--warm-white)) 100%);
+  }
+
+  .bg-ocean-gradient {
+    background: linear-gradient(135deg, hsl(var(--ocean-dark)) 0%, hsl(var(--ocean)) 50%, hsl(var(--ocean-light)) 100%);
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 20s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}

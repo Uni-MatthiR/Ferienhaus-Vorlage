@@ -1,0 +1,4 @@
+# SPA-Fallback für Cloudflare Pages: alle nicht-statischen Pfade auf index.html (Status 200),
+# damit Deep-Links / Reload auf Unterseiten (z. B. /verfuegbarkeit) funktionieren.
+# Statische Dateien (Assets, sitemap.xml, robots.txt, og-image.jpg ...) haben Vorrang.
+/*    /index.html   200
